@@ -1,220 +1,350 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Bouyei Myth</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":85779136,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>布依族神话之十二个太阳</title>
+	<style>
+		@font-face {
+			font-family: "Bouyei Kai";
+			src: url("fonts/kai.ttf") format("truetype");
+			font-display: swap;
 		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
+		:root {
+			--ink: #241e18;
+			--paper: #f7f1e4;
+			--gold: #c9b89a;
+			--bg: #1b1713;
 		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
+		* { box-sizing: border-box; }
+		html, body {
+			margin: 0;
+			min-height: 100%;
+			background: var(--bg);
+			color: var(--paper);
+			font-family: "Bouyei Kai", "KaiTi", "楷体", serif;
 		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
+		main {
+			width: min(920px, calc(100% - 32px));
+			margin: 0 auto;
+			padding: 28px 0 48px;
 		}
-		setStatusMode('notice');
-		initializing = false;
-	}
+		h1, h2 { font-weight: 400; letter-spacing: 0.04em; }
+		h1 { margin: 0 0 8px; font-size: 34px; }
+		p { line-height: 1.7; }
+		.note { color: #d9d3c5; }
+		.card {
+			background: #241e18;
+			border: 1px solid var(--gold);
+			padding: 22px 22px 8px;
+			margin: 18px 0;
+		}
+		.q { margin: 0 0 22px; }
+		.q p { margin: 0 0 10px; }
+		label.opt, label.scale {
+			display: block;
+			margin: 6px 0;
+			cursor: pointer;
+		}
+		textarea {
+			width: 100%;
+			min-height: 110px;
+			background: #14110e;
+			color: var(--paper);
+			border: 1px solid var(--gold);
+			font: inherit;
+			padding: 10px;
+		}
+		button {
+			appearance: none;
+			border: 1px solid var(--gold);
+			background: #241e18;
+			color: var(--paper);
+			font: inherit;
+			font-size: 20px;
+			padding: 10px 18px;
+			cursor: pointer;
+		}
+		button:hover { background: #3a3126; }
+		.row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 8px; }
+		#game-wrap { display: none; }
+		#game-wrap.active { display: block; }
+		iframe {
+			width: 100%;
+			height: min(78vh, 760px);
+			border: 1px solid var(--gold);
+			background: #000;
+		}
+		.hidden { display: none; }
+		.meta { color: #b7aa96; font-size: 15px; }
+		.error { color: #f0c2a0; }
+	</style>
+</head>
+<body>
+	<main>
+		<section id="intro">
+			<h1>布依族神话之十二个太阳</h1>
+			<p class="note">请先完成试玩前问卷，再进入游戏。玩完主线后填写试玩后问卷。问卷匿名，只用于学术研究。</p>
+			<p class="meta">页面会记录作答选项、各阶段时间和网络地址，用来对应同一份前后测。</p>
+			<div class="row">
+				<button type="button" id="start-pre">开始前测</button>
+			</div>
+		</section>
 
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
+		<section id="pre" class="hidden">
+			<h2>试玩前问卷</h2>
+			<form id="pre-form" class="card"></form>
+			<p id="pre-error" class="error hidden">请完成全部前测题目。</p>
+			<div class="row">
+				<button type="button" id="submit-pre">提交前测并进入游戏</button>
+			</div>
+		</section>
 
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
+		<section id="game-wrap">
+			<h2>试玩游戏</h2>
+			<p class="note">请按游戏自己的顺序读完主线。读到葫芦结局并回到标题后，就可以填写后测。如果已经玩完但页面没有自动跳转，也可以手动进入后测。</p>
+			<iframe id="game" title="布依族神话之十二个太阳" allow="autoplay; fullscreen"></iframe>
+			<div class="row">
+				<button type="button" id="to-post">我已玩完，填写后测</button>
+			</div>
+		</section>
+
+		<section id="post" class="hidden">
+			<h2>试玩后问卷</h2>
+			<form id="post-form" class="card"></form>
+			<p id="post-error" class="error hidden">请完成除建议以外的全部后测题目。</p>
+			<div class="row">
+				<button type="button" id="submit-post">提交后测</button>
+			</div>
+		</section>
+
+		<section id="done" class="hidden">
+			<h2>问卷已记录</h2>
+			<p id="done-text"></p>
+			<div class="row">
+				<button type="button" id="download-record">下载本次记录</button>
+			</div>
+		</section>
+	</main>
+
+	<script>
+		const SCALE = [
+			["5", "非常赞同"],
+			["4", "比较赞同"],
+			["3", "赞同"],
+			["2", "比较不赞同"],
+			["1", "非常不赞同"]
+		];
+		const KNOW5 = [
+			["A", "天神一次造出十二个太阳"],
+			["B", "十二个儿女争着把火点燃得更多，变成十二团火球"],
+			["C", "布杰造了十二个太阳坯"],
+			["D", "寨里的人点起十二堆火"]
+		];
+		const KNOW6 = [
+			["A", "一个太阳，用来照亮田地"],
+			["B", "什么都没有留下"],
+			["C", "一个用来晒谷，一个用来夜里照路"],
+			["D", "十二个太阳都还在天上"]
+		];
+		const KNOW7 = [
+			["A", "王姜领到了大田和小田"],
+			["B", "兄妹在葫芦里，水还不退"],
+			["C", "洪水退去，兄妹走出葫芦"],
+			["D", "王姜用狗拉犁之后，故事就结束了"]
+		];
+
+		const record = {
+			sessionId: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+			ip: "",
+			userAgent: navigator.userAgent,
+			pageOpenedAt: now(),
+			pretestStartedAt: "",
+			pretestSubmittedAt: "",
+			gameStartedAt: "",
+			gameFinishedAt: "",
+			posttestSubmittedAt: "",
+			pretest: {},
+			posttest: {},
+			gameChoices: []
+		};
+
+		function now() {
+			return new Date().toISOString();
+		}
+
+		function $(id) { return document.getElementById(id); }
+
+		function show(id) {
+			["intro", "pre", "game-wrap", "post", "done"].forEach((name) => {
+				const node = $(name);
+				if (name === "game-wrap") node.classList.toggle("active", name === id);
+				else node.classList.toggle("hidden", name !== id);
 			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
 		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
-</html>
 
+		function addChoice(form, name, title, options) {
+			const box = document.createElement("div");
+			box.className = "q";
+			box.innerHTML = "<p>" + title + "</p>";
+			options.forEach(([value, label]) => {
+				const item = document.createElement("label");
+				item.className = "opt";
+				item.innerHTML = '<input type="radio" name="' + name + '" value="' + value + '"> ' + value + ". " + label;
+				box.appendChild(item);
+			});
+			form.appendChild(box);
+		}
+
+		function addScale(form, name, title) {
+			addChoice(form, name, title, SCALE);
+		}
+
+		function readForm(form, names) {
+			const data = {};
+			for (const name of names) {
+				const picked = form.querySelector('input[name="' + name + '"]:checked');
+				if (!picked) return null;
+				data[name] = picked.value;
+			}
+			return data;
+		}
+
+		function buildPre() {
+			const form = $("pre-form");
+			addChoice(form, "q1", "1. 性别", [["男", "男"], ["女", "女"], ["其他", "其他"]]);
+			addChoice(form, "q2", "2. 以前有没有接触过布依族神话或《布依族古歌》？", [["接触过", "接触过"], ["听说过", "听说过"], ["没有", "没有"]]);
+			addScale(form, "q3", "3. 我愿意了解布依族神话。");
+			addScale(form, "q4", "4. 布依族神话值得被更多人知道。");
+			addChoice(form, "q5", "5. 十二个太阳怎么来？", KNOW5);
+			addChoice(form, "q6", "6. 放下弓之后天上留下什么？", KNOW6);
+			addChoice(form, "q7", "7. 故事停在哪里？", KNOW7);
+		}
+
+		function buildPost() {
+			const form = $("post-form");
+			addScale(form, "q8", "8. 看懂射日前的说明，离开时只剩两个，有一箭三个，有一箭七个。");
+			addScale(form, "q9", "9. 看出“用牛犁田”留在田地分支，“用狗拉犁，蛇作索”才进入洪水。");
+			addScale(form, "q10", "10. 点击过的选项都有下文。");
+			addScale(form, "q11", "11. 从十二团火球、射日，到洪水、葫芦，故事是连着的。");
+			addScale(form, "q12", "12. 村寨的房子和人物的衣服，让人感到这是布依族的场景。");
+			addScale(form, "q13", "13. 我愿意了解布依族神话。");
+			addScale(form, "q14", "14. 布依族神话值得被更多人知道。");
+			addScale(form, "q15", "15. 试玩之后，我更清楚十二个太阳、留下日月和洪水是怎么接起来的。");
+			addScale(form, "q16", "16. 我愿意把这个故事讲给别人听。");
+			addChoice(form, "q17", "17. 十二个太阳怎么来？", KNOW5);
+			addChoice(form, "q18", "18. 放下弓之后天上留下什么？", KNOW6);
+			addChoice(form, "q19", "19. 故事停在哪里？", KNOW7);
+			const open = document.createElement("div");
+			open.className = "q";
+			open.innerHTML = "<p>20. 玩完之后，你还有什么建议？（可以不填）</p><textarea name='q20'></textarea>";
+			form.appendChild(open);
+		}
+
+		async function loadIp() {
+			const urls = [
+				"https://api.ipify.org?format=json",
+				"https://api64.ipify.org?format=json"
+			];
+			for (const url of urls) {
+				try {
+					const ctrl = new AbortController();
+					const timer = setTimeout(() => ctrl.abort(), 5000);
+					const res = await fetch(url, { signal: ctrl.signal });
+					clearTimeout(timer);
+					const data = await res.json();
+					if (data.ip) {
+						record.ip = data.ip;
+						saveRecord();
+						return;
+					}
+				} catch (err) {}
+			}
+			record.ip = "未能取得";
+			saveRecord();
+		}
+
+		function saveRecord() {
+			const all = JSON.parse(localStorage.getItem("bouyei-records") || "[]");
+			const index = all.findIndex((item) => item.sessionId === record.sessionId);
+			if (index >= 0) all[index] = record;
+			else all.push(record);
+			localStorage.setItem("bouyei-records", JSON.stringify(all));
+		}
+
+		function downloadRecord() {
+			const blob = new Blob([JSON.stringify(record, null, 2)], { type: "application/json" });
+			const link = document.createElement("a");
+			link.href = URL.createObjectURL(blob);
+			link.download = "bouyei-record-" + record.sessionId + ".json";
+			link.click();
+			URL.revokeObjectURL(link.href);
+		}
+
+		buildPre();
+		buildPost();
+		loadIp();
+		saveRecord();
+
+		$("start-pre").onclick = () => {
+			record.pretestStartedAt = now();
+			saveRecord();
+			show("pre");
+		};
+
+		$("submit-pre").onclick = () => {
+			const answers = readForm($("pre-form"), ["q1", "q2", "q3", "q4", "q5", "q6", "q7"]);
+			if (!answers) {
+				$("pre-error").classList.remove("hidden");
+				return;
+			}
+			record.pretest = answers;
+			record.pretestSubmittedAt = now();
+			record.gameStartedAt = now();
+			saveRecord();
+			$("game").src = "game.html";
+			show("game-wrap");
+		};
+
+		$("to-post").onclick = () => {
+			if (!record.gameFinishedAt) record.gameFinishedAt = now();
+			saveRecord();
+			show("post");
+		};
+
+		$("submit-post").onclick = () => {
+			const answers = readForm($("post-form"), ["q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19"]);
+			if (!answers) {
+				$("post-error").classList.remove("hidden");
+				return;
+			}
+			answers.q20 = $("post-form").querySelector("textarea[name='q20']").value.trim();
+			record.posttest = answers;
+			record.posttestSubmittedAt = now();
+			saveRecord();
+			$("done-text").textContent = "记录编号 " + record.sessionId + "。前测、游戏和后测的选项与时间已经保存。";
+			show("done");
+			downloadRecord();
+		};
+
+		$("download-record").onclick = downloadRecord;
+
+		window.addEventListener("message", (event) => {
+			const data = event.data || {};
+			if (data.type === "started" && !record.gameStartedAt) {
+				record.gameStartedAt = data.at || now();
+				saveRecord();
+			}
+			if (data.type === "choice") {
+				record.gameChoices.push({ text: data.text || "", at: data.at || now() });
+				saveRecord();
+			}
+			if (data.type === "finished") {
+				record.gameFinishedAt = data.at || now();
+				saveRecord();
+				show("post");
+			}
+		});
+	</script>
+</body>
+</html>
