@@ -14,133 +14,270 @@
 			font-display: swap;
 		}
 		:root {
-			--paper: #f7f1e4;
-			--gold: #c9b89a;
-			--bg: #1b1713;
+			--paper: #f3ead8;
+			--gold: #c9a86a;
+			--gold-dim: rgba(201, 168, 106, 0.35);
+			--muted: #cbbfa5;
+			--faint: #a99a7f;
 		}
 		* { box-sizing: border-box; }
 		html, body {
 			margin: 0;
-			background: var(--bg);
+			background: linear-gradient(180deg, #171310, #201913 40%, #171310);
 			color: var(--paper);
 			font-family: "Bouyei Kai", "KaiTi", "楷体", serif;
 		}
-		.game-stage {
-			min-height: 100vh;
-			display: flex;
-			flex-direction: column;
-			background: #000;
+		.page {
+			width: min(920px, calc(100% - 32px));
+			margin: 0 auto;
+			padding: 40px 0 56px;
 		}
-		.game-bar {
+		.orn {
+			text-align: center;
+			color: var(--gold);
+			letter-spacing: 0.6em;
+			font-size: 12px;
+			margin-bottom: 10px;
+		}
+		h1 {
+			text-align: center;
+			font-weight: 400;
+			font-size: 34px;
+			letter-spacing: 0.08em;
+			margin: 0 0 8px;
+		}
+		.sub {
+			text-align: center;
+			color: var(--muted);
+			margin: 0 0 26px;
+			line-height: 1.7;
+		}
+		.game-wrap {
+			width: min(820px, 100%);
+			margin: 0 auto;
+		}
+		iframe {
+			display: block;
+			width: 100%;
+			aspect-ratio: 16 / 9;
+			border: 1px solid var(--gold);
+			outline: 3px double var(--gold-dim);
+			outline-offset: 4px;
+			border-radius: 4px;
+			background: #000;
+			box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+		}
+		.game-tools {
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
 			gap: 12px;
-			padding: 10px 16px;
-			background: #1b1713;
-			border-bottom: 1px solid #3a3126;
+			margin-top: 14px;
+			color: var(--faint);
+			font-size: 14px;
 		}
-		.game-bar p { margin: 0; color: #d9d3c5; }
-		.game-bar a { color: var(--gold); }
-		iframe {
-			flex: 1;
-			width: 100%;
+		.game-tools a { color: var(--gold); }
+		.fullscreen-btn {
+			appearance: none;
+			border: 1px solid var(--gold-dim);
+			background: transparent;
+			color: var(--paper);
+			font: inherit;
+			font-size: 14px;
+			padding: 6px 16px;
+			border-radius: 6px;
+			cursor: pointer;
+		}
+		.fullscreen-btn:hover { border-color: var(--gold); }
+		.rule {
 			border: 0;
-			background: #000;
-			min-height: calc(100vh - 52px);
+			border-top: 1px solid var(--gold-dim);
+			margin: 36px 0;
 		}
-		.survey {
-			width: min(920px, calc(100% - 32px));
-			margin: 0 auto;
-			padding: 36px 0 56px;
+		h2 { font-weight: 400; font-size: 26px; letter-spacing: 0.1em; margin: 0 0 6px; }
+		h2 .no {
+			display: block;
+			color: var(--gold);
+			font-size: 14px;
+			letter-spacing: 0.35em;
+			margin-bottom: 6px;
 		}
-		h1, h2 { font-weight: 400; letter-spacing: 0.04em; }
-		h1 { margin: 0 0 8px; font-size: 34px; }
 		p { line-height: 1.7; }
-		.note { color: #d9d3c5; }
-		.card {
-			background: #241e18;
-			border: 1px solid var(--gold);
-			padding: 22px 22px 8px;
-			margin: 18px 0;
+		.note { color: var(--muted); margin: 0 0 8px; }
+		.meta { color: var(--faint); font-size: 14px; margin: 0; }
+		.sec {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			margin: 32px 0 6px;
 		}
-		.q { margin: 0 0 22px; }
-		.q p { margin: 0 0 10px; }
+		.sec span { color: var(--gold); letter-spacing: 0.35em; white-space: nowrap; }
+		.sec::before, .sec::after {
+			content: "";
+			flex: 1;
+			border-top: 1px solid var(--gold-dim);
+		}
+		.q {
+			background: rgba(255, 248, 230, 0.04);
+			border: 1px solid rgba(201, 168, 106, 0.28);
+			border-radius: 8px;
+			padding: 18px 18px 12px;
+			margin: 14px 0;
+		}
+		.q p { margin: 0 0 12px; font-size: 17px; }
+		.q p b { color: var(--gold); font-weight: 400; margin-right: 6px; }
 		label.opt {
 			display: block;
-			margin: 6px 0;
+			background: rgba(0, 0, 0, 0.25);
+			border: 1px solid rgba(201, 168, 106, 0.25);
+			border-radius: 6px;
+			padding: 10px 12px;
+			margin: 8px 0;
 			cursor: pointer;
+		}
+		label.opt:hover { border-color: var(--gold); }
+		label.opt:has(input:checked) {
+			background: rgba(201, 168, 106, 0.22);
+			border-color: var(--gold);
+		}
+		.scale { display: flex; gap: 8px; }
+		.scale label {
+			flex: 1;
+			text-align: center;
+			background: rgba(0, 0, 0, 0.25);
+			border: 1px solid rgba(201, 168, 106, 0.25);
+			border-radius: 6px;
+			padding: 10px 0;
+			cursor: pointer;
+			font-size: 17px;
+		}
+		.scale label:hover { border-color: var(--gold); }
+		.scale label:has(input:checked) {
+			background: var(--gold);
+			color: #241c11;
+			border-color: var(--gold);
+		}
+		.scale input, label.opt input { accent-color: var(--gold); }
+		.scale input { position: absolute; opacity: 0; pointer-events: none; }
+		.scale-lab {
+			display: flex;
+			justify-content: space-between;
+			color: var(--faint);
+			font-size: 13px;
+			margin-top: 6px;
 		}
 		textarea {
 			width: 100%;
-			min-height: 110px;
-			background: #14110e;
+			min-height: 100px;
+			background: rgba(0, 0, 0, 0.3);
 			color: var(--paper);
-			border: 1px solid var(--gold);
+			border: 1px solid rgba(201, 168, 106, 0.3);
+			border-radius: 6px;
 			font: inherit;
 			padding: 10px;
 		}
-		button {
+		.submit-btn {
+			display: block;
+			margin: 26px auto 6px;
 			appearance: none;
-			border: 1px solid var(--gold);
-			background: #241e18;
-			color: var(--paper);
+			border: 0;
+			border-radius: 6px;
+			background: var(--gold);
+			color: #241c11;
 			font: inherit;
-			font-size: 20px;
-			padding: 10px 18px;
+			font-size: 18px;
+			letter-spacing: 0.25em;
+			padding: 12px 48px;
 			cursor: pointer;
 		}
-		button:hover { background: #3a3126; }
-		.error { color: #f0c2a0; }
+		.submit-btn:hover { background: #d8ba7f; }
+		.download-btn {
+			display: block;
+			margin: 12px auto;
+			appearance: none;
+			border: 1px solid var(--gold-dim);
+			border-radius: 6px;
+			background: transparent;
+			color: var(--paper);
+			font: inherit;
+			padding: 8px 24px;
+			cursor: pointer;
+		}
+		.error { color: #f0c2a0; text-align: center; }
+		.done { text-align: center; color: var(--muted); }
 		.hidden { display: none; }
-		.meta { color: #b7aa96; }
+		.foot {
+			text-align: center;
+			color: #8d7f66;
+			font-size: 13px;
+			line-height: 1.9;
+			margin-top: 28px;
+		}
 	</style>
 </head>
 <body>
-	<section class="game-stage" id="game-stage">
-		<div class="game-bar">
-			<p>布依族神话之十二个太阳</p>
-			<a href="#survey">向下滚动填写问卷</a>
-		</div>
-		<iframe id="game" title="布依族神话之十二个太阳" src="game.html" allow="autoplay; fullscreen"></iframe>
-	</section>
+	<main class="page">
+		<div class="orn">◆ ◆ ◆</div>
+		<h1>布依族神话之十二个太阳</h1>
+		<p class="sub">布依族神话严肃游戏原型 · 试玩与问卷</p>
 
-	<section class="survey" id="survey">
-		<h1>试玩问卷</h1>
-		<p class="note">玩完游戏后，向下滚动到这里填写。问卷匿名，只用于学术研究。</p>
-		<p class="meta">提交时会记录选项、时间和网络地址。</p>
-		<form id="survey-form" class="card"></form>
-		<p id="survey-error" class="error hidden">请完成除建议以外的全部题目。</p>
-		<button type="button" id="submit-survey">提交问卷</button>
-		<p id="done-text" class="hidden"></p>
-		<button type="button" id="download-record" class="hidden">下载本次记录</button>
-	</section>
+		<div class="game-wrap">
+			<iframe id="game" title="布依族神话之十二个太阳" src="game.html" allow="autoplay; fullscreen"></iframe>
+			<div class="game-tools">
+				<a href="#survey">玩完后向下填写问卷 ↓</a>
+				<button type="button" class="fullscreen-btn" id="fullscreen">全屏游玩</button>
+			</div>
+		</div>
+
+		<hr class="rule">
+
+		<section id="survey">
+			<h2><span class="no">试 玩 问 卷</span>共 11 道，试玩后填写</h2>
+			<p class="note">前 4 道是选择题，接着 6 道是打分题，最后 1 道请提建议，可以不填。匿名，只用于学术研究。</p>
+			<p class="meta">提交时会记录选项、时间和网络地址。</p>
+			<form id="survey-form"></form>
+			<p id="survey-error" class="error hidden">请完成除建议以外的全部题目。</p>
+			<button type="button" class="submit-btn" id="submit-survey">提交问卷</button>
+			<p id="done-text" class="done hidden"></p>
+			<button type="button" class="download-btn hidden" id="download-record">下载本次记录</button>
+			<p class="foot">问卷匿名，只用于学术研究<br>感谢试玩</p>
+		</section>
+	</main>
 
 	<script>
-		const SCALE = [
-			["5", "非常赞同"],
-			["4", "比较赞同"],
-			["3", "赞同"],
-			["2", "比较不赞同"],
-			["1", "非常不赞同"]
+		const CHOICE = [
+			["十二个儿女为什么要去找火种？", [
+				["A", "天神怕冷，要找到温暖"],
+				["B", "人间大旱，要取火求雨"],
+				["C", "王姜射日前，要先点燃火把"],
+				["D", "寨子夜里太黑，要照亮田地"]
+			]],
+			["十二个太阳是怎么来的？", [
+				["A", "天神一次造出十二个太阳"],
+				["B", "十二个儿女争着把火点得更多，变成十二团火球"],
+				["C", "布杰造了十二个太阳坯"],
+				["D", "寨里的人点起十二堆火"]
+			]],
+			["为什么要留下两个太阳？", [
+				["A", "一个用来晒谷，一个用来夜里照路"],
+				["B", "剩下的两个会自己飞走"],
+				["C", "留下两个才能继承王位"],
+				["D", "留下两个才能把田要回来"]
+			]],
+			["洪水是怎么来的？", [
+				["A", "用牛犁田之后，天降大雨"],
+				["B", "射日之后，天气自己变了"],
+				["C", "兄妹进入葫芦之后，洪水才开始"],
+				["D", "用狗拉犁、蛇作耙索之后，引发洪水"]
+			]]
 		];
-		const KNOW5 = [
-			["A", "天神一次造出十二个太阳"],
-			["B", "十二个儿女争着把火点燃得更多，变成十二团火球"],
-			["C", "布杰造了十二个太阳坯"],
-			["D", "寨里的人点起十二堆火"]
-		];
-		const KNOW6 = [
-			["A", "一个太阳，用来照亮田地"],
-			["B", "什么都没有留下"],
-			["C", "一个用来晒谷，一个用来夜里照路"],
-			["D", "十二个太阳都还在天上"]
-		];
-		const KNOW7 = [
-			["A", "王姜领到了大田和小田"],
-			["B", "兄妹在葫芦里，水还不退"],
-			["C", "洪水退去，兄妹走出葫芦"],
-			["D", "王姜用狗拉犁之后，故事就结束了"]
+		const SCORE = [
+			"射日之后，我知道为什么要留下两个太阳。",
+			"选过耕地之后，我知道洪水是怎么来的。",
+			"自己拉弓射日，让我记住了射日这一段。",
+			"自己翻田册、选耕地，让我记住了王姜没有领到田，以及后来为什么发洪水。",
+			"读完开场，我知道十二个儿女为什么去找火种，也知道十二个太阳是怎么来的。",
+			"整个故事读完、玩完之后，我觉得自己弄明白了这则神话。"
 		];
 
 		const record = {
@@ -162,56 +299,70 @@
 
 		function $(id) { return document.getElementById(id); }
 
-		function addChoice(form, name, title, options) {
-			const box = document.createElement("div");
-			box.className = "q";
-			box.innerHTML = "<p>" + title + "</p>";
-			options.forEach(([value, label]) => {
-				const item = document.createElement("label");
-				item.className = "opt";
-				const text = value === label ? label : value + ". " + label;
-				item.innerHTML = '<input type="radio" name="' + name + '" value="' + value + '"> ' + text;
-				box.appendChild(item);
-			});
-			form.appendChild(box);
+		function addSection(form, title) {
+			const sec = document.createElement("div");
+			sec.className = "sec";
+			sec.innerHTML = "<span>" + title + "</span>";
+			form.appendChild(sec);
 		}
 
 		function buildSurvey() {
 			const form = $("survey-form");
-			addChoice(form, "q1", "1. 性别", [["男", "男"], ["女", "女"], ["其他", "其他"]]);
-			addChoice(form, "q2", "2. 以前有没有接触过布依族神话或《布依族古歌》？", [["接触过", "接触过"], ["听说过", "听说过"], ["没有", "没有"]]);
-			addChoice(form, "q3", "3. 我愿意了解布依族神话。", SCALE);
-			addChoice(form, "q4", "4. 布依族神话值得被更多人知道。", SCALE);
-			addChoice(form, "q5", "5. 十二个太阳怎么来？", KNOW5);
-			addChoice(form, "q6", "6. 放下弓之后天上留下什么？", KNOW6);
-			addChoice(form, "q7", "7. 故事停在哪里？", KNOW7);
-			addChoice(form, "q8", "8. 看懂射日前的说明，离开时只剩两个，有一箭三个，有一箭七个。", SCALE);
-			addChoice(form, "q9", "9. 看出“用牛犁田”留在田地分支，“用狗拉犁，蛇作索”才进入洪水。", SCALE);
-			addChoice(form, "q10", "10. 点击过的选项都有下文。", SCALE);
-			addChoice(form, "q11", "11. 从十二团火球、射日，到洪水、葫芦，故事是连着的。", SCALE);
-			addChoice(form, "q12", "12. 村寨的房子和人物的衣服，让人感到这是布依族的场景。", SCALE);
-			addChoice(form, "q13", "13. 我愿意了解布依族神话。", SCALE);
-			addChoice(form, "q14", "14. 布依族神话值得被更多人知道。", SCALE);
-			addChoice(form, "q15", "15. 试玩之后，我更清楚十二个太阳、留下日月和洪水是怎么接起来的。", SCALE);
-			addChoice(form, "q16", "16. 我愿意把这个故事讲给别人听。", SCALE);
-			addChoice(form, "q17", "17. 十二个太阳怎么来？", KNOW5);
-			addChoice(form, "q18", "18. 放下弓之后天上留下什么？", KNOW6);
-			addChoice(form, "q19", "19. 故事停在哪里？", KNOW7);
+			addSection(form, "选 择 题");
+			CHOICE.forEach(([title, options], i) => {
+				const name = "q" + (i + 1);
+				const box = document.createElement("div");
+				box.className = "q";
+				box.innerHTML = "<p><b>" + (i + 1) + ".</b>" + title + "</p>";
+				options.forEach(([value, label]) => {
+					const item = document.createElement("label");
+					item.className = "opt";
+					item.innerHTML = '<input type="radio" name="' + name + '" value="' + value + '"> ' + value + ". " + label;
+					box.appendChild(item);
+				});
+				form.appendChild(box);
+			});
+			addSection(form, "打 分 题");
+			const note = document.createElement("p");
+			note.className = "note";
+			note.textContent = "按 1 到 5 分计，5 分为满分。";
+			form.appendChild(note);
+			SCORE.forEach((title, i) => {
+				const n = i + 5;
+				const name = "q" + n;
+				const box = document.createElement("div");
+				box.className = "q";
+				box.innerHTML = "<p><b>" + n + ".</b>" + title + "</p>";
+				const scale = document.createElement("div");
+				scale.className = "scale";
+				[1, 2, 3, 4, 5].forEach((v) => {
+					const item = document.createElement("label");
+					item.innerHTML = '<input type="radio" name="' + name + '" value="' + v + '">' + v;
+					scale.appendChild(item);
+				});
+				box.appendChild(scale);
+				const lab = document.createElement("div");
+				lab.className = "scale-lab";
+				lab.innerHTML = "<span>1 分</span><span>5 分</span>";
+				box.appendChild(lab);
+				form.appendChild(box);
+			});
+			addSection(form, "建 议");
 			const open = document.createElement("div");
 			open.className = "q";
-			open.innerHTML = "<p>20. 玩完之后，你还有什么建议？（可以不填）</p><textarea name='q20'></textarea>";
+			open.innerHTML = "<p><b>11.</b>玩完之后，你还有什么建议？（可以不填）</p><textarea name='q11'></textarea>";
 			form.appendChild(open);
 		}
 
 		function readAnswers() {
-			const names = ["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13","q14","q15","q16","q17","q18","q19"];
 			const data = {};
-			for (const name of names) {
+			for (let i = 1; i <= 10; i++) {
+				const name = "q" + i;
 				const picked = $("survey-form").querySelector('input[name="' + name + '"]:checked');
 				if (!picked) return null;
 				data[name] = picked.value;
 			}
-			data.q20 = $("survey-form").querySelector("textarea[name='q20']").value.trim();
+			data.q11 = $("survey-form").querySelector("textarea[name='q11']").value.trim();
 			return data;
 		}
 
@@ -258,6 +409,11 @@
 		buildSurvey();
 		loadIp();
 		saveRecord();
+
+		$("fullscreen").onclick = () => {
+			const frame = $("game");
+			if (frame.requestFullscreen) frame.requestFullscreen();
+		};
 
 		const survey = $("survey");
 		const observer = new IntersectionObserver((entries) => {
